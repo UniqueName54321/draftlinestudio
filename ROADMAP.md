@@ -1,3 +1,7 @@
+# PLEASE NOTE
+This is the roadmap for upstream, NOT for this fork. Some features from this roadmap might be added, but this fork is mostly independent.
+
+
 # Draftline Roadmap
 
 This is the short, current product roadmap. Deeper architecture notes live in
