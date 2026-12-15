@@ -1,10 +1,10 @@
 # Draftline
 
-Draftline is a desktop writing environment for novelists. It combines a focused rich-text editor with offline spelling and grammar checks, character and relationship indexing, story-planning tools, and optional AI-assisted editing.
+Draftline is a writing environment for novelists. The desktop app combines a focused rich-text editor with offline spelling and grammar checks, character and relationship indexing, story-planning tools, and optional AI-assisted editing.
 
 This fork is a *very* early independetly developed project, ran by UniqueName54321 and coded by Codex. As such, you shouldn't expect it to be as stable as upstream.
 
-Draftline runs on Windows, macOS, and Linux, with packages built and tested for each.
+Draftline runs on Windows, macOS, and Linux. [Android and iOS](#mobile) builds are experimental. **iOS is untested.**
 
 **1.0 is here.** Draftline is stable and ready for real work: the format is settled, and it has been used daily on book-length manuscripts throughout development. That is not a claim of being bug-free, and anything you hit is worth telling us about — Help → Report an Issue in the app opens a report with your version already filled in, or open one in the [issue tracker](https://github.com/DraftlineStudio/draftlinestudio/issues) directly.
 
@@ -39,8 +39,9 @@ AI debug logging is opt-in because its logs can contain prompts and manuscript t
 
 ## Technology
 
-- Go backend using [Wails v2](https://wails.io/)
-- React 18 and TypeScript frontend
+- Go backend using [Wails v2](https://wails.io/) on desktop
+- [Capacitor](https://capacitorjs.com/) 8 on Android and iOS
+- React 19 and TypeScript frontend
 - TipTap/ProseMirror editor
 - Zustand state management
 - prose/v3 local natural-language processing
@@ -49,6 +50,16 @@ AI debug logging is opt-in because its logs can contain prompts and manuscript t
 ## Downloads
 
 Prebuilt packages are attached to each [GitHub release](https://github.com/DraftlineStudio/draftlinestudio/releases): a Windows installer and portable exe, a universal macOS disk image, and Linux packages: a `.deb` for Debian, Ubuntu, and their derivatives, an `.rpm` for Fedora, RHEL, Rocky, and openSUSE, and an AppImage for other distributions (the AppImage does not start on Ubuntu 22.04; use the `.deb` there). See [docs/RELEASING.md](docs/RELEASING.md) for platform requirements and signing status.
+
+## Mobile
+
+**iOS is untested.** The Android and iOS apps share the desktop editor's rich-text formatting, typography, and chapter find/replace. Tap **Chapters** to switch sections, add chapters, or edit book details. On wider tablets, the chapter list stays beside the page. Swipe the formatting bar to see more tools.
+
+- **New Book** starts a manuscript on this device. **Import Book** opens a separate copy of a `.draftline` file (up to 64 MiB, 96 MiB expanded). The original file is not changed.
+- Edits autosave in the app's offline library. **Export** shares a `.draftline` copy you can save to Files or open on desktop. There is no automatic sync. Export before uninstalling or clearing app data, and keep a separate backup.
+- Desktop tools such as story analysis, planning, AI, chapter history review, and publishing exports are not available on mobile. Imported artwork, history, and planning files travel with the exported project.
+
+GitHub Actions builds an **unsigned Android APK** and an **unsigned iOS device app (.app.zip)** on release or manual **Release** runs. These are build artifacts, not ready-to-install store packages. Sign the APK before installing it and keep the same signing key for updates. For iOS, build and sign in Xcode.
 
 ## Building from source
 
@@ -79,6 +90,30 @@ cd wails
 wails build
 ```
 
+### Android and iOS builds
+
+Use Node.js 22.12+ and JDK 21 on `PATH` for both targets. The mobile app does not require Wails or a running desktop server. From `wails/frontend`, run `npm ci` once, then choose a target:
+
+**Android** (Android Studio with SDK 36, Android 7.0+ with an up-to-date WebView):
+
+```sh
+npm run mobile:prepare -- android
+npx cap open android
+```
+
+Run on a device or emulator in Android Studio. For an unsigned build, run `./gradlew :app:assembleRelease` from `android/` (`gradlew.bat` on Windows). The APK is under `app/build/outputs/apk/release/`.
+
+**iOS — untested** (macOS, Xcode 26+, iOS 15+):
+
+```sh
+npm run mobile:prepare -- ios
+npx cap open ios
+```
+
+Select your development team in Xcode under Signing & Capabilities, choose a device or simulator, and run the App scheme.
+
+Re-run `mobile:prepare` for the target after web changes. It builds the frontend and creates or syncs the local native project. For a browser preview, run `npm run dev:mobile`; Export downloads a file instead of opening a native share sheet.
+
 ## Testing
 
 From `wails`:
@@ -102,14 +137,12 @@ npm run build
 Draftline/
 ├── docs/                  Architecture, data-model, feature, and roadmap documentation
 ├── wails/                 Desktop application and Go backend
-│   ├── frontend/          React and TypeScript user interface
+│   ├── frontend/          Shared React UI, mobile library, and Capacitor build tools
 │   └── internal/          Book, backup, indexing, export, and support packages
 ├── CHANGELOG.md           Linear build-version history
 ├── ROADMAP.md             Current product roadmap and refactoring plans
 └── LICENSE                MIT License
 ```
-
-The `capacitor` directory contains experimental work and is not the primary desktop application.
 
 ## The `.draftline` format
 

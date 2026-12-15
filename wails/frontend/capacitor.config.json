@@ -1,0 +1,11 @@
+{
+  "appId": "ink.draftline.studio",
+  "appName": "Draftline",
+  "webDir": "dist-mobile",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "native",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

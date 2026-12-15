@@ -10,11 +10,12 @@ import {
 
 interface Props {
   editor: Editor | null
+  showTrigger?: boolean
 }
 
 type SearchMode = 'find' | 'replace' | null
 
-export default function ChapterFindReplaceBar({ editor }: Props) {
+export default function ChapterFindReplaceBar({ editor, showTrigger }: Props) {
   const [mode, setMode] = useState<SearchMode>(null)
   const [query, setQuery] = useState('')
   const [replacement, setReplacement] = useState('')
@@ -138,7 +139,9 @@ export default function ChapterFindReplaceBar({ editor }: Props) {
     }
   }, [editor, mode, refreshStatus])
 
-  if (mode === null) return null
+  if (mode === null) return showTrigger
+    ? <button className="mobile-find" onClick={() => openSearch('find')}>Find</button>
+    : null
 
   return (
     <div className={`chapter-find-bar ${mode === 'replace' ? 'replace-mode' : ''}`} role="search" aria-label="Find in chapter">

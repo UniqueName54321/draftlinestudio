@@ -2,6 +2,11 @@
 
 All notable changes to Draftline are listed here, newest first.
 
+## [1.1.02828] - 2026-12-15
+
+### Added
+- Experimental Android and iOS builds with a touch-friendly chapter editor, an offline library, and `.draftline` import and export. iOS is untested.
+
 ## [1.1.02827] - 2026-11-28
 
 ### Fixed

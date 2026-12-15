@@ -17,6 +17,11 @@ wails/frontend/dist/
 # turned up in unrelated commits.
 !wails/frontend/dist/.gitkeep
 
+# Capacitor web assets and generated native projects
+wails/frontend/dist-mobile/
+wails/frontend/android/
+wails/frontend/ios/
+
 # Compiled binaries
 *.exe
 *.app

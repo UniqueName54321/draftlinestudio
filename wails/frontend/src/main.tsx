@@ -1,6 +1,6 @@
+/// <reference types="vite/client" />
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import App from './App'
 import '@fontsource/ibm-plex-sans/400.css'
 import '@fontsource/ibm-plex-sans/500.css'
 import '@fontsource/ibm-plex-sans/600.css'
@@ -12,21 +12,20 @@ import '@fontsource/merriweather/400-italic.css'
 import '@fontsource/merriweather/700-italic.css'
 import './styles/global.css'
 
-// Spelling and grammar checks run in the Go lint engine, which loads the
-// writer's dictionary itself once settings are known.
+// Select the shell at build time. The mobile bundle has no Wails runtime
+// and needs the system text selection / clipboard menu on long press.
+const mobile = import.meta.env.MODE === 'mobile'
+if (!mobile) {
+  document.addEventListener('contextmenu', e => {
+    if (!(e.target as HTMLElement).closest('[data-context-menu]')) e.preventDefault()
+  })
+}
 
-// Disable default browser context menu everywhere (prevents WebView inspector)
-// Custom context menus are handled by individual components
-document.addEventListener('contextmenu', (e) => {
-  const target = e.target as HTMLElement
-  // Only allow for elements with data-context-menu (our custom menus)
-  if (!target.closest('[data-context-menu]')) {
-    e.preventDefault()
-  }
+const shell = mobile ? import('./mobile/MobileApp') : import('./App')
+void shell.then(({ default: App }) => {
+  ReactDOM.createRoot(document.getElementById('root')!).render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  )
 })
-
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)

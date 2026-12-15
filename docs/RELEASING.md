@@ -1,7 +1,7 @@
 # Releasing Draftline
 
-Publishing a GitHub release builds installers for all three desktop platforms
-and attaches them to that release. The automation lives in
+Publishing a GitHub release builds packages for three desktop platforms and
+two experimental mobile targets. The automation lives in
 `.github/workflows/release.yml`.
 
 The Windows installer's finish page offers **Launch Draftline**, ticked by
@@ -21,6 +21,8 @@ signed-in user rather than inheriting the installer's elevated token
 | `Draftline-<version>-linux-x86_64.deb` | Debian, Ubuntu 22.04+, Mint, Pop!_OS, and derivatives (x86_64) | The recommended Linux install. Double-click, or `sudo apt install ./Draftline-<version>-linux-x86_64.deb`; apt pulls in WebKitGTK 4.1 and GTK 3 itself. Registers the desktop entry, icon, and `.draftline` association system-wide. |
 | `Draftline-<version>-linux-x86_64.rpm` | Fedora 36+, RHEL 9+, openSUSE, and derivatives (x86_64) | `sudo dnf install ./Draftline-<version>-linux-x86_64.rpm` (or `zypper`). Same contents and dependencies as the .deb. |
 | `Draftline-<version>-linux-x86_64.AppImage` | Other x86_64 distributions with WebKitGTK 4.1 and GTK 3 installed (Arch, Alpine, NixOS, and the like) | Mark executable and run. Nothing is registered with the desktop. Does not start on Ubuntu 22.04 (verified on hardware); Debian and Ubuntu-family users should take the `.deb`, Red Hat-family users the `.rpm`. On Ubuntu 24.04 the `.deb` is still the first choice, with the AppImage as the fallback. |
+| `Draftline-<version>-android-unsigned.apk` | Android 7.0+, current WebView | Unsigned release APK. Sign with your own key before installation. |
+| `Draftline-<version>-ios-unsigned.app.zip` | iOS 15+ (untested) | Unsigned device `.app` bundle, not a simulator build or an installable IPA. |
 | `SHA256SUMS.txt` | all | Checksums of every asset. |
 
 ## Cutting a release
@@ -49,6 +51,12 @@ only; `wails/wails.json` and `build/darwin/Info.plist` are not edited in the
 repository during a release.
 
 ## How each package is built
+
+- **Android and iOS**: the [mobile build commands](../README.md#android-and-ios-builds)
+  generate Capacitor projects with the offline editor. Gradle produces a
+  release APK; Xcode builds for a generic iOS device without signing. These
+  jobs are best-effort, like macOS. Checksums include every successful
+  mobile package. Desktop signing credentials are not used for either app.
 
 - **Windows** (`windows-latest`): `wails build -platform windows/amd64 -nsis`.
   The installer script is `wails/build/windows/installer/project.nsi`; Wails

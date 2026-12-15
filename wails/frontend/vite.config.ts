@@ -1,8 +1,24 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
-  plugins: [react()],
+export default defineConfig(({ mode, command }) => ({
+  plugins: [
+    react(),
+    // An imported manuscript must not be able to load remote resources.
+    mode === 'mobile' && command === 'build' && {
+      name: 'mobile-content-policy',
+      transformIndexHtml() {
+        return [{
+          tag: 'meta',
+          attrs: {
+            'http-equiv': 'Content-Security-Policy',
+            content: "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'",
+          },
+          injectTo: 'head-prepend' as const,
+        }]
+      },
+    },
+  ],
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
@@ -23,7 +39,8 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: 'dist',
+    outDir: mode === 'mobile' ? 'dist-mobile' : 'dist',
+    ...(mode === 'mobile' && { target: ['safari15', 'chrome95'] }),
     emptyOutDir: true,
     sourcemap: false,
     rollupOptions: {
@@ -43,4 +60,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

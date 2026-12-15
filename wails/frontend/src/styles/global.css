@@ -16639,3 +16639,218 @@ html, body, #root {
     font-size: 11px;
     color: var(--text-muted);
 }
+
+/* ===== MOBILE — touch library, chapter navigation and shared editor ===== */
+.mobile-app {
+    position: fixed;
+    top: var(--mobile-top, 0px);
+    width: 100%;
+    height: var(--mobile-height, 100%);
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+             env(safe-area-inset-bottom) env(safe-area-inset-left);
+    color: var(--text-primary);
+    background: var(--bg-editor);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+.mobile-app button {
+    min-height: 44px;
+    min-width: 44px;
+    font-family: inherit;
+    font-size: 15px;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+
+.mobile-app input, .mobile-app select, .mobile-app .ProseMirror {
+    font-size: 16px;
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+.mobile-app button:disabled { opacity: 0.55; }
+.mobile-app button:active { background-color: var(--bg-active); }
+.mobile-app .sgw-slabel, .mobile-app .sgw-row-meta, .mobile-hint,
+.mobile-app .chapter-find-count { color: var(--text-chapter); }
+
+.mobile-app [role='alert'] {
+    background: var(--bg-panel);
+    color: var(--status-error);
+    padding: 12px;
+    overflow-wrap: anywhere;
+    max-height: 35%;
+    overflow: auto;
+}
+
+.mobile-library {
+    position: relative;
+    overflow: hidden auto;
+    padding: clamp(20px, 7vh, 72px) 6vw 32px;
+}
+
+.mobile-library .sgw-main-inner {
+    width: min(100%, 540px);
+    margin: 0 auto;
+}
+
+.mobile-library .sgw-rail-logo { margin-bottom: 32px; }
+
+.mobile-app h1 {
+    font: 400 clamp(22px, 5vw, 28px)/1.5 Merriweather, Georgia, serif;
+    text-align: center;
+    margin: 12px 0 28px;
+}
+
+.mobile-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.mobile-actions button { height: auto; padding: 10px; border-radius: 8px; }
+
+.mobile-button {
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-panel);
+}
+
+.mobile-hint { margin: 18px 0 32px; font-size: 14px; line-height: 1.6; }
+.mobile-form input.dialog-input { width: 100%; min-height: 44px; margin: 6px 0 18px; }
+
+.mobile-book {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.mobile-app .sgw-row, .mobile-app .mobile-icon, .mobile-bar button,
+.mobile-contents :where(.mobile-details, .mobile-chapter, .mobile-section button),
+.mobile-app .mobile-find, .mobile-app [role='alert'] button {
+    background: transparent;
+    border: none;
+    color: var(--app-accent-text);
+    padding: 0 10px;
+}
+
+.mobile-book .sgw-row { flex: 1; min-width: 0; padding: 14px; text-align: left; }
+.mobile-book .sgw-row-title { font-size: 17px; }
+.mobile-book .sgw-row-meta { font-size: 13px; overflow-wrap: anywhere; }
+.mobile-book .sgw-mini { width: 38px; height: 56px; font: bold 18px Merriweather, serif; }
+.mobile-book .mobile-icon { color: var(--icon-color); }
+
+.mobile-workspace, .mobile-editor, .mobile-chapters {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+}
+
+.mobile-editor, .mobile-chapters { flex-direction: column; }
+.mobile-chapters { background: var(--bg-panel); }
+.mobile-contents { overflow: auto; padding: 12px 16px 32px; }
+.mobile-workspace:not(.panel-open) .mobile-chapters, .panel-open .mobile-editor { display: none; }
+
+.mobile-bar, .mobile-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.mobile-bar {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    padding: 3px 4px;
+}
+
+.mobile-bar .mobile-save { flex: 1; min-width: 0; }
+.mobile-save strong, .mobile-details strong {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text-primary);
+}
+
+.mobile-save span, .mobile-details span, .mobile-count {
+    font-size: 12px;
+    color: var(--text-chapter);
+}
+
+.mobile-contents .mobile-details, .mobile-contents .mobile-chapter {
+    display: block;
+    width: 100%;
+    text-align: left;
+    overflow-wrap: anywhere;
+    border-radius: 6px;
+    padding: 10px;
+    color: var(--text-primary);
+}
+
+.mobile-details strong { font: 18px Merriweather, serif; }
+.mobile-details span { color: var(--app-accent-text); }
+.mobile-section { margin-top: 12px; border-top: 1px solid var(--border-strong); }
+.mobile-chapter[aria-current='true'] { background: var(--accent-dim); box-shadow: inset 3px 0 var(--accent); }
+.mobile-count { text-align: center; padding: 6px; background: var(--bg-panel); }
+
+/* Keep the common marks at the start of a horizontally scrollable strip.
+   Find/replace takes the strip's place when open, leaving room for the keyboard. */
+.mobile-tools {
+    flex: none;
+    display: flex;
+    flex-wrap: wrap;
+    max-height: 45%;
+    overflow: auto;
+    background: var(--bg-toolbar);
+    border-bottom: 1px solid var(--border);
+}
+
+.mobile-format { display: flex; flex: 1; min-width: 0; overflow-x: auto; }
+.mobile-format .editor-toolbar { height: auto; padding: 0; overflow: visible; border: none; }
+.mobile-format .toolbar-select, .mobile-format .toolbar-sep { order: 1; height: 44px; }
+.mobile-format .toolbar-sep { display: none; }
+.mobile-format .toolbar-btn { flex-shrink: 0; }
+.mobile-format .toolbar-btn.active { color: var(--text-primary); background: var(--accent-dim); }
+.mobile-format .toolbar-btn svg { transform: scale(1.2); }
+.mobile-format > button { order: -1; }
+.mobile-tools .mobile-find { border-left: 1px solid var(--border-strong); }
+.mobile-tools .chapter-find-bar { width: 100%; padding: 4px; }
+.mobile-tools .chapter-find-row { flex-wrap: wrap; gap: 2px; }
+.mobile-tools .chapter-find-scope { display: none; }
+.mobile-tools .chapter-find-input-wrap { flex-basis: 100%; }
+.mobile-tools .chapter-find-input { height: 44px; min-width: 100px; }
+.mobile-tools .chapter-find-text-button { padding: 0 6px; font-size: 14px; }
+.mobile-tools:has(.chapter-find-bar) .mobile-format { display: none; }
+
+.mobile-editor .editor-scroll { background: var(--bg-page); }
+.mobile-editor .editor-content-wrapper { min-height: 100%; margin: 0 auto; box-shadow: none; }
+.mobile-editor .editor-page-header { padding: 24px 16px 0; }
+.mobile-editor .editor-page-header::after { margin-top: 8px; }
+.mobile-editor .editor-page-body { padding: 24px clamp(18px, 6vw, 60px) 48px; }
+.mobile-editor .editor-page-header input { background: transparent; border-color: transparent; min-height: 44px; }
+.mobile-editor .editor-page-header input:focus { border-color: var(--border-focus); }
+.mobile-editor input.editor-page-chapter-name-input { font-size: 23px; }
+.mobile-editor .editor-page-chapter-subtitle-input { margin-top: 0; }
+.mobile-editor .ProseMirror { min-height: 54vh; overflow-wrap: anywhere; cursor: text; }
+
+@media (min-width: 850px) {
+    .mobile-workspace .mobile-editor, .mobile-workspace:not(.panel-open) .mobile-chapters { display: flex; }
+    .mobile-workspace .mobile-chapters { flex: 0 0 280px; border-right: 1px solid var(--border); }
+    .mobile-done, .mobile-open-chapters { display: none; }
+    .mobile-editor .editor-scroll { background: var(--bg-editor); padding: 20px; }
+    .mobile-editor .editor-content-wrapper { box-shadow: var(--shadow-page); }
+}
+
+@media (max-height: 480px) {
+    .mobile-count { display: none; }
+    .mobile-editor .editor-page-header { padding-top: 4px; }
+    .mobile-editor .editor-page-body { padding-top: 10px; }
+}

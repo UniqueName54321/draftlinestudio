@@ -1,16 +1,6 @@
 import { useShallow } from 'zustand/react/shallow'
 import { useEditor, EditorContent } from '@tiptap/react'
-import StarterKit from '@tiptap/starter-kit'
-import Typography from '@tiptap/extension-typography'
-import Underline from '@tiptap/extension-underline'
-import TextStyle from '@tiptap/extension-text-style'
-import FontFamily from '@tiptap/extension-font-family'
-import TextAlign from '@tiptap/extension-text-align'
-import { Color } from '@tiptap/extension-color'
-import Subscript from '@tiptap/extension-subscript'
-import Superscript from '@tiptap/extension-superscript'
-import CharacterCount from '@tiptap/extension-character-count'
-import { FontSize } from '../../extensions/FontSize'
+import { manuscriptExtensions } from './manuscriptExtensions'
 import { CharacterHighlight } from '../../extensions/CharacterHighlight'
 import { Lint, blockText } from '../../extensions/Lint'
 import { ChapterSearch } from '../../extensions/ChapterSearch'
@@ -130,38 +120,7 @@ export default function RichEditor({ content, onUpdate, chapterLabel, chapterNam
 
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({ history: { depth: 100 } }),
-      // Literary typography as you type: straight quotes become curly, ...
-      // becomes an ellipsis, -- becomes an em dash. The symbol conversions
-      // ((c), 1/2, ->, !=, <<) are disabled — in prose they are surprises,
-      // not typography.
-      Typography.configure({
-        copyright: false,
-        trademark: false,
-        servicemark: false,
-        registeredTrademark: false,
-        oneHalf: false,
-        oneQuarter: false,
-        threeQuarters: false,
-        plusMinus: false,
-        notEqual: false,
-        laquo: false,
-        raquo: false,
-        multiplication: false,
-        superscriptTwo: false,
-        superscriptThree: false,
-        leftArrow: false,
-        rightArrow: false,
-      }),
-      Underline,
-      TextStyle,
-      FontFamily.configure({ types: ['textStyle'] }),
-      FontSize,
-      TextAlign.configure({ types: ['heading', 'paragraph'] }),
-      Color,
-      Subscript,
-      Superscript,
-      CharacterCount,
+      ...manuscriptExtensions,
       Lint,
       StyleFindings.configure({ getFindings: () => styleFindingsRef.current }),
       ChapterSearch,
